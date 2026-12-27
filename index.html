@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="ur"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samaan Logistics</title><meta name="description" content="Cargo, shifting aur shipping calculator"><style>
+:root{--bg:#141414;--ink:#f5f0e6;--card:#1f1f1f;--line:#3a3a3a;--acc:#f97316;--acc2:#facc15;--chip:#2b2b2b;--onacc:#1c0d00--r:20px}*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:'Arial Narrow',Arial,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.55}
+a{color:inherit;text-decoration:none}img,svg{max-width:100%}.wrap{width:min(1180px,92%);margin:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--acc);color:var(--onacc,#fff);border:0;padding:.95rem 1.5rem;border-radius:999px;font-weight:800;cursor:pointer;font-size:1rem;min-height:52px;transition:.25s;box-shadow:0 12px 28px -10px var(--acc)}
+.btn:hover{transform:translateY(-3px) scale(1.02)}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;box-shadow:none}
+.chip{display:inline-block;padding:.4rem .9rem;border-radius:999px;background:var(--chip);font-weight:700;font-size:.85rem}
+.marquee{overflow:hidden;background:var(--acc);color:var(--onacc,#fff);padding:.7rem 0;font-weight:800;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.floaty{animation:floaty 5s ease-in-out infinite}@keyframes blob{0%,100%{border-radius:60% 40% 55% 45%}50%{border-radius:40% 60% 45% 55%}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem;transition:.3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{box-shadow:0 24px 45px -18px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+section{padding:4.5rem 0}h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.02em}h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin-bottom:.6rem}
+.sub{opacity:.82;max-width:640px}.price{font-size:1.35rem;font-weight:900;color:var(--acc2,var(--acc))}
+label{font-weight:700;display:block;margin:.8rem 0 .3rem}input,select,textarea{width:100%;padding:.9rem 1rem;border:2px solid var(--line);border-radius:14px;font:inherit;background:var(--card);color:var(--ink);min-height:52px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--acc);outline-offset:1px}
+input[type=range]{padding:0;accent-color:var(--acc)}
+.slip{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:1.5rem;position:sticky;top:90px}
+.slip .row{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed rgba(127,127,127,.5)}
+.bookgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;align-items:start}
+.fbtn{padding:.65rem 1.15rem;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer;min-height:48px;transition:.2s}
+.fbtn.on,.fbtn:hover{background:var(--acc);color:var(--onacc,#fff);border-color:var(--acc)}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.navin{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 0}.logo{font-weight:900;font-size:1.15rem}
+footer{padding:2.5rem 0;border-top:1px solid var(--line);opacity:.9}
+.sample{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+@media(max-width:760px){.bookgrid{grid-template-columns:1fr}.slip{position:static}section{padding:3rem 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+.hero{padding:5rem 0 6rem;background:linear-gradient(180deg,#1c1c1c,#141414);position:relative;overflow:hidden}.road{position:absolute;left:0;right:0;bottom:26px;height:14px;background:repeating-linear-gradient(90deg,#facc15 0 46px,transparent 46px 92px);animation:road 1.2s linear infinite}@keyframes road{to{background-position-x:92px}}.truck{font-size:7rem;display:inline-block;animation:drive 6s ease-in-out infinite alternate}@keyframes drive{from{transform:translateX(-30px)}to{transform:translateX(30px)}}.step{display:flex;gap:1rem;align-items:flex-start;padding:1rem;border:2px dashed var(--line);border-radius:16px;margin:.7rem 0;opacity:.45;transition:.4s}.step.on{opacity:1;border-color:var(--acc);background:#f9731615}</style></head><body id="top"><nav><div class="wrap navin"><a class="logo" href="#top">🚚 SAMAAN LOGISTICS</a><div style="display:flex;gap:1.1rem;flex-wrap:wrap;font-weight:700"><a href="#calc">Rate Calculator</a><a href="#track">Tracking</a><a href="#book">Booking</a></div><a class="btn" style="padding:.6rem 1.1rem;min-height:48px" href="#book">Book Karein</a></div></nav><header class="hero"><div class="wrap"><span class="chip">🛣️ Shehar se shehar, waqt par</span>
+<h1 style="text-transform:uppercase">Samaan bhaari?<br><span style="color:var(--acc2)">Truck tayyar hai.</span></h1>
+<p class="sub">Cargo, ghar shifting aur dukaan ka samaan — wazan aur fasla dalain, rate khud nikal ayega.</p>
+<div style="text-align:center;margin-top:1rem"><span class="truck">🚚</span></div></div><div class="road"></div></header><div class="marquee" aria-hidden="true"><div>Cargo &nbsp;✦&nbsp; Ghar Shifting &nbsp;✦&nbsp; Warehouse &nbsp;✦&nbsp; Shehar Delivery &nbsp;✦&nbsp; Mazdoor Sath &nbsp;✦&nbsp; Cargo &nbsp;✦&nbsp; Ghar Shifting &nbsp;✦&nbsp; Warehouse &nbsp;✦&nbsp; Shehar Delivery &nbsp;✦&nbsp; Mazdoor Sath &nbsp;✦&nbsp; </div></div><section id="calc"><div class="wrap"><h2>⚖️ Shipping Calculator</h2>
+<div class="bookgrid" style="margin-top:1.2rem"><div class="card">
+<label>Wazan: <b id="wN">50</b> kg</label><input type="range" id="weight" min="1" max="2000" value="50">
+<label>Fasla: <b id="dN">100</b> km</label><input type="range" id="dist" min="5" max="1500" value="100">
+<label><input type="checkbox" id="pack" style="width:auto;min-height:auto"> Packing bhi chahiye (+15% Sample)</label></div>
+<div class="card" style="text-align:center"><p class="sample">Andaza rate (Sample)</p>
+<p class="price" id="shipOut" style="font-size:2.4rem">Rs 0</p><p id="shipNote"></p>
+<button class="btn" onclick="applyShip()">Ye rate slip mein lagayein</button></div></div></div></section>
+<section><div class="wrap"><h2>Services</h2><div class="grid" style="margin-top:1.2rem"><article class="card reveal" data-tilt ><div style="font-size:2.2rem">🛵</div>
+<h3>Shehar ke andar delivery</h3><p style="opacity:.82">Chhota samaan, usi din shehar ke andar.</p>
+<p class="price" style="margin:.6rem 0">Rs 1,500 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(0)">Book karein</button></article><article class="card reveal" data-tilt ><div style="font-size:2.2rem">🚚</div>
+<h3>Doosre shehar cargo</h3><p style="opacity:.82">Wazan ke hisab se shehar se shehar cargo.</p>
+<p class="price" style="margin:.6rem 0">Rs 4,500 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(1)">Book karein</button></article><article class="card reveal" data-tilt ><div style="font-size:2.2rem">🏠</div>
+<h3>Ghar shifting (truck)</h3><p style="opacity:.82">Poora ghar pack + load + nayi jagah set.</p>
+<p class="price" style="margin:.6rem 0">Rs 18,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(2)">Book karein</button></article><article class="card reveal" data-tilt ><div style="font-size:2.2rem">🏭</div>
+<h3>Dukaan / warehouse samaan</h3><p style="opacity:.82">Bhaari samaan, mazdoor aur truck sath.</p>
+<p class="price" style="margin:.6rem 0">Rs 12,000 <span class="sample">Sample</span></p>
+<button class="btn" onclick="pickService(3)">Book karein</button></article></div></div></section>
+<section id="track" style="background:var(--card)"><div class="wrap"><h2>📍 Tracking (demo style)</h2>
+<p class="sub">Booking code likh kar dekhein samaan kahan tak pohancha (ye demo hai — asal tracking WhatsApp par milegi).</p>
+<div style="display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0"><input id="tcode" placeholder="Masalan: SM-1234" style="flex:1;min-width:200px">
+<button class="btn" onclick="track()">Track karein</button></div><div id="steps">
+<div class="step"><span style="font-size:1.8rem">📦</span><div><b>Booking confirm</b><p>Samaan receive ho gaya.</p></div></div>
+<div class="step"><span style="font-size:1.8rem">🚚</span><div><b>Raaste mein</b><p>Truck rawana hai.</p></div></div>
+<div class="step"><span style="font-size:1.8rem">🏙️</span><div><b>Shehar pohancha</b><p>Godam mein utar gaya.</p></div></div>
+<div class="step"><span style="font-size:1.8rem">✅</span><div><b>Deliver ho gaya</b><p>Samaan mil gaya, shukriya!</p></div></div></div></div></section><section id="book"><div class="wrap"><span class="chip">WhatsApp par confirm</span><h2>Truck / Cargo Booking</h2>
+<p class="sub">Form bharein — live slip sath sath banti jayegi. Submit par poori tafseel WhatsApp <b>0305 8545286</b> par chali jayegi. Payment: JazzCash / Easypaisa / Cash (jahan suit kare).</p>
+<div class="bookgrid" style="margin-top:1.6rem"><form id="bform" class="card">
+<label>Aapka naam</label><input id="fname" required placeholder="Masalan: Ahmed Khan" autocomplete="name">
+<label>Mobile number</label><input id="fphone" required inputmode="tel" placeholder="03xx xxxxxxx" autocomplete="tel">
+<label>Service chunein</label><select id="fservice"></select>
+<label>Tareekh</label><input id="fdate" type="date">
+<label>Payment tareeqa</label><select id="fpay"><option>Cash</option><option>JazzCash</option><option>Easypaisa</option></select>
+<label>Note (optional)</label><textarea id="fnote" rows="3" placeholder="Koi khaas baat likhein"></textarea>
+<button class="btn" type="submit" style="margin-top:1.2rem;width:100%;justify-content:center">WhatsApp par bhejein →</button>
+<p class="sample" style="margin-top:.7rem">Qeematein Sample hain — asal qeemat dukaan/office se confirm hogi.</p></form>
+<aside class="slip" aria-live="polite"><h3 style="margin-bottom:.6rem">🧾 Live Slip</h3>
+<div class="row"><span>Business</span><b id="sBiz"></b></div>
+<div class="row"><span>Naam</span><b id="sName">—</b></div>
+<div class="row"><span>Chuna gaya</span><b id="sSvc">—</b></div>
+<div class="row"><span>Tafseel</span><b id="sDetail">—</b></div>
+<div class="row"><span>Tareekh</span><b id="sDate">—</b></div>
+<div class="row"><span>Payment</span><b id="sPay">Cash</b></div>
+<div class="row" style="font-size:1.2rem;border:0"><span>Andaza Total</span><b id="sTotal">Rs 0</b></div>
+<p style="opacity:.75;font-size:.85rem">Sample qeematein — final confirm WhatsApp par hoga.</p></aside></div></div></section><footer><div class="wrap"><b>Samaan Logistics</b> — Cargo aur shifting service<br>WhatsApp: 0305 8545286 · Payment: JazzCash / Easypaisa / Cash<br><span class="sample">Sample website — qeematein aur tafseel asal business se confirm karein.</span></div></footer><script>
+/* ===== CLIENT SETTINGS / CONFIG — sirf yahan se badlein: business naam, WhatsApp, services/qeematein ===== */
+const CONFIG={
+ "business": "Samaan Logistics",
+ "whatsapp": "923058545286",
+ "display": "0305 8545286",
+ "services": [
+  {
+   "name": "Shehar ke andar delivery",
+   "price": 1500
+  },
+  {
+   "name": "Doosre shehar cargo",
+   "price": 4500
+  },
+  {
+   "name": "Ghar shifting (truck)",
+   "price": 18000
+  },
+  {
+   "name": "Dukaan / warehouse samaan",
+   "price": 12000
+  }
+ ]
+};
+
+const $=id=>document.getElementById(id), fmt=n=>"Rs "+Math.round(n).toLocaleString("en-PK");
+let slipTotal=0, slipDetail="";
+function setSlip(total,detail){slipTotal=total||0; if(detail!==undefined)slipDetail=detail; refresh();}
+function refresh(){const s=CONFIG.services[$("fservice").selectedIndex]||{name:"—",price:0};
+ $("sBiz").textContent=CONFIG.business; $("sName").textContent=$("fname").value||"—";
+ $("sSvc").textContent=s.name; $("sDetail").textContent=slipDetail||"—";
+ $("sDate").textContent=$("fdate").value||"—"; $("sPay").textContent=$("fpay").value;
+ $("sTotal").textContent=fmt(slipTotal||s.price||0);}
+function pickService(i,detail,total){$("fservice").selectedIndex=i; if(detail!==undefined)slipDetail=detail; if(total!==undefined)slipTotal=total; refresh();
+ document.getElementById("book").scrollIntoView({behavior:"smooth"});}
+document.addEventListener("DOMContentLoaded",()=>{
+ $("fservice").innerHTML=CONFIG.services.map(s=>`<option>${s.name} — ${fmt(s.price)} (Sample)</option>`).join("");
+ ["fname","fphone","fservice","fdate","fpay","fnote"].forEach(id=>$(id).addEventListener("input",()=>{if(id==="fservice"){slipTotal=0;slipDetail="";}refresh();}));
+ refresh(); if(window.onReady)onReady();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.12});
+ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.querySelectorAll("[data-tilt]").forEach(el=>{
+   el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`;});
+   el.addEventListener("pointerleave",()=>el.style.transform="");});
+  addEventListener("scroll",()=>{document.querySelectorAll("[data-par]").forEach(el=>{el.style.transform=`translateY(${scrollY*parseFloat(el.dataset.par)}px)`;});},{passive:true});
+ }
+ $("bform").addEventListener("submit",e=>{e.preventDefault();const s=CONFIG.services[$("fservice").selectedIndex];
+  const lines=[`Assalam o Alaikum! ${CONFIG.business} — nayi booking/order`,`Naam: ${$("fname").value}`,`Mobile: ${$("fphone").value}`,
+   `Chuna gaya: ${s.name}`, slipDetail?`Tafseel: ${slipDetail}`:"", `Tareekh: ${$("fdate").value||"-"}`,
+   `Payment: ${$("fpay").value}`, `Andaza total (Sample): ${fmt(slipTotal||s.price)}`, $("fnote").value?`Note: ${$("fnote").value}`:""].filter(Boolean);
+  open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`,"_blank");});
+});
+function filterCards(attr,val){document.querySelectorAll(`[data-${attr}]`).forEach(c=>{c.style.display=(val==="all"||c.dataset[attr].split(" ").includes(val))?"":"none";});}
+function markOn(btn){btn.parentElement.querySelectorAll(".fbtn").forEach(b=>b.classList.remove("on"));btn.classList.add("on");}
+
+
+function calcShip(){const w=+$("weight").value,d=+$("dist").value,p=$("pack").checked;
+ $("wN").textContent=w;$("dN").textContent=d;
+ let total=800+w*18+d*22; if(p)total*=1.15;
+ $("shipOut").textContent=fmt(total);
+ $("shipNote").textContent=`${w} kg · ${d} km`+(p?" · packing shamil":"");
+ return{total,detail:`Shipping: ${w} kg, ${d} km${p?", packing sath":""}`};}
+function applyShip(){const r=calcShip();setSlip(r.total,r.detail);document.getElementById("book").scrollIntoView({behavior:"smooth"});}
+function track(){const code=$("tcode").value.trim(); if(!code){alert("Booking code likhein");return;}
+ let n=0; for(const c of code)n+=c.charCodeAt(0); const upto=n%4;
+ document.querySelectorAll(".step").forEach((s,i)=>s.classList.toggle("on",i<=upto));}
+function onReady(){["weight","dist","pack"].forEach(id=>$(id).addEventListener("input",calcShip));calcShip();}
+
+</script></body></html>
